@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+
+
+model Genre {
+  id     Int     @id @default(autoincrement())
+  name   String  @unique
+
+  movies Movie[]
+}
+
+model Movie {
+  id          Int      @id @default(autoincrement())
+  name        String   
+  description String
+  createdAt   DateTime @default(now())
+  rating      Float
+  country     String
+  imageUrl    String
+
+  genreId     Int
+  genre       Genre @relation(fields: [genreId], references: [id])
+}
