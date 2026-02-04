@@ -1,9 +1,11 @@
 import { GENRES } from "../schemas/movie.schema";
 import { PrismaBetterSqlite3 } from "@prisma/adapter-better-sqlite3";
 import { PrismaClient } from "../generated/prisma/client";
-import { env } from "@/schemas/env.schema";
+import dotenv from 'dotenv';
 
-const connectionString = env.DATABASE_URL;
+dotenv.config();
+
+const connectionString = process.env.DATABASE_URL;
 
 const adapter = new PrismaBetterSqlite3({ url: connectionString! });
 const prisma = new PrismaClient({ adapter });
