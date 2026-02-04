@@ -1,5 +1,5 @@
 import { addMovie, deleteMovie, getMovie, getMovies, updateMovie } from "@/controllers/movie.controller";
-import { createMovieSchema, movieIdSchema, updateMovieSchema } from "@/schemas/movie.schema";
+import { createMovieSchema, movieIdSchema, updateMovieSchema } from "../schemas/movie.schema";
 
 import express from "express"
 import { validateMiddleware } from "@/middleware/validateMiddleware";

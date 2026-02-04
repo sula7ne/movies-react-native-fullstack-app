@@ -1,13 +1,11 @@
 import cors from "cors";
-import dotenv from "dotenv";
+import { env } from "./schemas/env.schema";
 import errorMiddleware from "./middleware/errorMiddleware";
 import express from "express"
 import movieRoutes from "./routes/movie.routes"
 
-dotenv.config();
-
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = env.PORT;
 
 // Middlewares
 app.use(cors({

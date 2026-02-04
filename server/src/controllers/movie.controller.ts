@@ -1,4 +1,4 @@
-import { CreateMovieReq, MovieIdParam, UpdateMovieReq } from "@/schemas/movie.schema";
+import { CreateMovieReq, MovieIdParam, UpdateMovieReq } from "../schemas/movie.schema";
 import { NextFunction, Request, Response } from "express"
 
 import { MovieService } from "@/services/movie.service";
@@ -29,7 +29,7 @@ export const getMovie = async (req: Request<MovieIdParam>, res: Response, next: 
 export const addMovie = async (req: Request<{}, {}, CreateMovieReq>, res: Response, next: NextFunction) => {
     try {
         const addedTodo = await movieService.addMovie(req.body);
-
+        
         res.status(201).json(addedTodo);
     } catch(err) {
         next(err);

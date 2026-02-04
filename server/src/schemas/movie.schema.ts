@@ -13,8 +13,16 @@ export const createMovieSchema = z.object({
     genre: z.enum(GENRES),
     imageUrl: z.string().trim().url("Must be a valid URL"),
     createdAt: z.preprocess(
-        (arg) => (arg ? new Date(arg as string) : new Date()),
-        z.date()
+        (arg) => {
+            if (arg instanceof Date) return arg;
+            if (typeof arg === "string") {
+                const date = new Date(arg);
+                if (!isNaN(date.getTime())) return date;
+            }
+            return arg;
+        }, z.date()
+            .refine(date => date.getFullYear() >= 1900, { message: "Год не может быть меньше 1900" })
+            .refine(date => date.getFullYear() <= new Date().getFullYear(), { message: "Год не может быть из будущего" })
     ),
 });
 
@@ -30,9 +38,17 @@ export const updateMovieSchema = z.object({
     genre: z.enum(GENRES).optional(),
     imageUrl: z.string().trim().url("Must be a valid URL").optional(),
     createdAt: z.preprocess(
-        (arg) => (arg ? new Date(arg as string) : new Date()),
-        z.date()
-    ),
+        (arg) => {
+            if (arg instanceof Date) return arg;
+            if (typeof arg === "string") {
+                const date = new Date(arg);
+                if (!isNaN(date.getTime())) return date;
+            }
+            return arg;
+        }, z.date()
+            .refine(date => date.getFullYear() >= 1900, { message: "Год не может быть меньше 1900" })
+            .refine(date => date.getFullYear() <= new Date().getFullYear(), { message: "Год не может быть из будущего" })
+    ).optional(),
 }).refine((data) => Object.keys(data).length > 0, {
     message: "At least one field must be provided",
 });

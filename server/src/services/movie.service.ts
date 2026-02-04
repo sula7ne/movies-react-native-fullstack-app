@@ -1,6 +1,7 @@
-import { CreateMovieReq, MovieIdReq, UpdateMovieReq } from "@/schemas/movie.schema";
+import { CreateMovieReq, MovieIdReq, UpdateMovieReq } from "../schemas/movie.schema";
 
-import { PrismaClient } from "./../generated/prisma/client";
+// @repo/schemas/movie.schema
+import { PrismaClient } from "../generated/prisma/client";
 
 export class MovieService {
     private prisma: PrismaClient;
